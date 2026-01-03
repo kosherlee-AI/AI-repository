@@ -2,9 +2,7 @@
 
 一个为跨平台和多框架构建专业UI/UX提供设计智能的AI技能。
 
-<p align="center">
-  <img src="screenshots/website.png" alt="UI UX Pro Max" width="800">
-</p>
+————来自开源项目并采用trae修改
 
 ## 概述
 
@@ -199,11 +197,3 @@ winget install Python.Python.3.12
      python web_app_simple.py
      ```
    - 访问http://localhost:8000使用可视化界面
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=nextlevelbuilder/ui-ux-pro-max-skill&type=Date)](https://star-history.com/#nextlevelbuilder/ui-ux-pro-max-skill&Date)
-
-## 许可证
-
-本项目采用[MIT许可证](LICENSE)。
