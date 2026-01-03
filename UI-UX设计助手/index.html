@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="UI/UX设计智能助手，提供专业的设计建议和指导，包含57种UI风格、95种颜色调色板、56种字体配对等资源。">
+    <meta name="keywords" content="UI设计,UX设计,设计助手,UI风格,颜色搭配,字体配对,图表设计,落地页设计">
+    <meta name="author" content="UI-UX设计助手">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#3B82F6">
+    <meta name="msapplication-TileColor" content="#3B82F6">
+    <title>UI/UX 设计智能助手 - 中文版</title>
+    <link rel="preconnect" href="static/">
+    <link rel="dns-prefetch" href="static/">
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h1>🎨 UI/UX 设计智能助手</h1>
+                <button id="helpBtn" class="btn btn-secondary" onclick="showHelp()" style="padding: 8px 16px; font-size: 14px;">❓ 帮助</button>
+            </div>
+            <p>中文界面 - 让设计更简单，选择您的设计需求即可获得专业建议</p>
+        </div>
+        
+        <!-- 使用指南弹窗 -->
+        <div id="helpModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);">
+            <div class="modal-content" style="background-color: white; margin: 5% auto; padding: 30px; border-radius: 12px; width: 80%; max-width: 800px; max-height: 80vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="color: #374151;">📖 使用指南</h2>
+                    <button class="close" onclick="closeHelp()" style="background: none; border: none; font-size: 28px; cursor: pointer; color: #6b7280;">&times;</button>
+                </div>
+                
+                <div class="help-content">
+                    <h3>🔍 工具介绍</h3>
+                    <p>UI/UX设计智能助手是一个帮助您快速获取设计建议的工具，根据您选择的设计类型和具体需求，提供专业的设计指导和建议。</p>
+                    
+                    <h3>🚀 使用步骤</h3>
+                    <ol>
+                        <li><strong>选择设计类型</strong>：从8种设计类型中选择您需要的设计方向</li>
+                        <li><strong>选择具体需求</strong>：根据您的设计类型，选择更具体的设计需求</li>
+                        <li><strong>获取设计建议</strong>：点击"获取设计建议"按钮，系统会为您生成专业的设计建议</li>
+                    </ol>
+                    
+                    <h3>🎯 设计类型说明</h3>
+                    <ul>
+                        <li><strong>UI风格</strong>：寻找合适的界面风格和设计模式</li>
+                        <li><strong>颜色搭配</strong>：为产品选择合适的颜色调色板</li>
+                        <li><strong>落地页设计</strong>：创建高转化率的落地页面</li>
+                        <li><strong>图表设计</strong>：选择合适的数据可视化方案</li>
+                        <li><strong>产品设计</strong>：整产品的设计风格指南</li>
+                        <li><strong>字体搭配</strong>：选择合适的字体组合</li>
+                        <li><strong>UX最佳实践</strong>：提升用户体验的设计准则</li>
+                        <li><strong>AI提示词</strong>：获取AI设计提示词模板</li>
+                    </ul>
+                    
+                    <h3>💡 使用建议</h3>
+                    <ul>
+                        <li>根据您的产品特点选择合适的设计类型</li>
+                        <li>仔细阅读设计建议中的"最佳适用场景"和"不适用场景"</li>
+                        <li>参考颜色预览和风格示意，直观了解设计效果</li>
+                        <li>结合设计建议，根据实际项目需求进行调整</li>
+                    </ul>
+                    
+                    <h3>📚 如何应用设计建议</h3>
+                    <p>1. <strong>理解设计原则</strong>：仔细阅读设计建议中的设计原则和关键词</p>
+                    <p>2. <strong>应用颜色方案</strong>：使用建议的主色调和辅助色</p>
+                    <p>3. <strong>参考风格示意</strong>：根据风格预览调整界面布局和元素</p>
+                    <p>4. <strong>遵循最佳实践</strong>：按照建议的交互和动画效果进行开发</p>
+                    <p>5. <strong>进行用户测试</strong>：根据实际用户反馈进行优化</p>
+                    
+                    <h3>🤝 最佳实践案例</h3>
+                    <p><strong>企业应用设计</strong>：选择"UI风格" → "企业级风格"，应用简洁的设计和专业的配色方案</p>
+                    <p><strong>电商网站设计</strong>：选择"颜色搭配" → "电商配色"，使用高对比度和转化导向的设计</p>
+                    <p><strong>数据可视化设计</strong>：选择"图表设计" → "商业数据"，使用清晰的数据可视化方案</p>
+                </div>
+            </div>
+        </div>
+        <div class="content">
+            <div class="wizard-steps">
+                <div class="step active" onclick="goToStep(1)"><span>1. 选择设计类型</span></div>
+                <div class="step" onclick="goToStep(2)"><span>2. 选择具体需求</span></div>
+                <div class="step" onclick="goToStep(3)"><span>3. 获取设计建议</span></div>
+            </div>
+            
+            <!-- 第一步：选择设计类型 -->
+            <div id="step1" class="step-content active">
+                <h2 style="margin-bottom: 20px; color: var(--text-primary); text-shadow: 0 1px 2px rgba(0,0,0,0.05);">请选择您需要设计什么？</h2>
+                <div class="category-grid">
+                    <div class="category-card" onclick="selectCategory('style', this)">
+                        <div class="category-icon">🎨</div>
+                        <div class="category-name">UI风格</div>
+                        <div class="category-desc">寻找合适的界面风格和设计模式</div>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('color', this)">
+                        <div class="category-icon">🌈</div>
+                        <div class="category-name">颜色搭配</div>
+                        <div class="category-desc">为产品选择合适的颜色调色板</div>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('landing', this)">
+                        <div class="category-icon">📄</div>
+                        <div class="category-name">落地页设计</div>
+                        <div class="category-desc">创建高转化率的落地页面</div>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('chart', this)">
+                        <div class="category-icon">📊</div>
+                        <div class="category-name">图表设计</div>
+                        <div class="category-desc">选择合适的数据可视化方案</div>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('product', this)">
+                        <div class="category-icon">📱</div>
+                        <div class="category-name">产品设计</div>
+                        <div class="category-desc">整产品的设计风格指南</div>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('typography', this)">
+                        <div class="category-icon">🔤</div>
+                        <div class="category-name">字体搭配</div>
+                        <div class="category-desc">选择合适的字体组合</div>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('ux', this)">
+                        <div class="category-icon">💡</div>
+                        <div class="category-name">UX最佳实践</div>
+                        <div class="category-desc">提升用户体验的设计准则</div>
+                    </div>
+                    <div class="category-card" onclick="selectCategory('prompt', this)">
+                        <div class="category-icon">🤖</div>
+                        <div class="category-name">AI提示词</div>
+                        <div class="category-desc">获取AI设计提示词模板</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第二步：选择具体需求 -->
+            <div id="step2" class="step-content">
+                <h2 style="margin-bottom: 20px; color: var(--text-primary); text-shadow: 0 1px 2px rgba(0,0,0,0.05);">选择您的具体需求</h2>
+                <div id="presetOptions" class="preset-options"></div>
+            </div>
+            
+            <!-- 第三步：显示结果 -->
+            <div id="step3" class="step-content">
+                <div id="selectionSummary" class="selection-summary" style="display: none;"></div>
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>正在生成设计建议...</p>
+                </div>
+                <div id="results" class="results"></div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="prevBtn" class="btn btn-secondary" onclick="previousStep()" style="display: none;">上一步</button>
+                <button id="nextBtn" class="btn btn-primary" onclick="nextStep()">下一步</button>
+                <button id="searchBtn" class="btn btn-success" onclick="performSearch()" style="display: none;">获取设计建议</button>
+                <button id="resetBtn" class="btn btn-secondary" onclick="resetWizard()">重新开始</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/js/app.js"></script>
+</body>
+</html>
